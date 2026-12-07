@@ -15,14 +15,14 @@ java Fliperama
 
 ## C++ x Java: o que mudou
 
-| O que | No fliperama.cpp (linha) | No Fliperama.java (linha) |
+| O que | No fliperama.cpp | No Fliperama.java (linha) |
 |---|---|---|
-| guardar um jogador | `apelidos.push_back(novo)` (l. 95) | `jogadores.add(novo)` (l. 122) |
-| comparar apelidos | `==` (l. 56) | `.equals()` (l. 68) |
-| gravar no arquivo | `ofstream` (l. 64) | `PrintWriter` (l. 76) |
-| arquivo que nao existe | `!arquivo.is_open()` (l. 48) | `!arquivo.exists()` (l. 87) |
-| lista passada ao metodo | `vector<string>& apelidos` (l. 52) | `ArrayList<Jogador> jogadores` (l. 65) |
-| remover um jogador | `apelidos.erase(...)` (l. 110) | `jogadores.remove(pos)` (l. 147) |
+| guardar um jogador | `apelidos.push_back(novo)` | `jogadores.add(novo)` (l. 118) |
+| comparar apelidos | `==` | `.equals()` (l. 67) |
+| gravar no arquivo | `ofstream` | `PrintWriter` (l. 74) |
+| arquivo que nao existe | `!arquivo.is_open()` | `!arquivo.exists()` (l. 86) |
+| lista passada ao metodo | `vector<string>& apelidos` | `ArrayList<Jogador> jogadores` (l. 64) |
+| remover um jogador | `apelidos.erase(...)` | `jogadores.remove(pos)` (l. 144) |
 
 ## O que o Java decidiu por mim
 Em Java, toda funcao e variavel precisa estar dentro de uma classe, e a lista `ArrayList` e passada como referencia automaticamente sem precisar usar `&` como no C++.
@@ -32,10 +32,10 @@ Sobre o `throws IOException`, ele funciona como um aviso obrigatorio na assinatu
 
 | Criterio | Conceito que espero | Onde se prova (arquivo e linha) |
 |---|---|---|
-| 1. Estrutura, compilacao e Git | B | `Fliperama.java` (l. 1-28), `.gitignore` com `*.class`, metodos em camelCase e commits por fase no Git |
-| 2. Cadastro: fichas e lista | B | `Fliperama.java` (classe `Jogador` l. 18-21, trava de repetido/vazio/virgula l. 112-120, `excluir` l. 139-150) |
-| 3. Jogos e partidas | B | `Fliperama.java` (Adivinhe l. 152-178, soma l. 176; PPT com `.toLowerCase()` l. 180-211, soma l. 209) |
-| 4. Persistencia | B | `Fliperama.java` (`salvar` l. 75-83, `carregar` l. 85-106, `salvar` apos cadastro/jogos) e `jogadores.csv` |
+| 1. Estrutura, compilacao e Git | C | `Fliperama.java` (l. 1-27), `.gitignore` com `*.class` e commits no Git |
+| 2. Cadastro: fichas e lista | B | `Fliperama.java` (classe `Jogador` l. 18-21, trava de vazio/virgula l. 109 e repetido l. 113, `excluir` l. 136) |
+| 3. Jogos e partidas | B | `Fliperama.java` (Adivinhe soma l. 175, PPT com `.toLowerCase()` e soma l. 205) |
+| 4. Persistencia | B | `Fliperama.java` (`salvar` l. 74, `carregar` l. 84, `salvar` apos cadastro/jogos) e `jogadores.csv` |
 | 5. Documentacao e comparacao | B | `README.md` com as 6 secoes, tabela C++ x Java de 6 linhas e explicacao do `throws IOException` |
 
 ---
