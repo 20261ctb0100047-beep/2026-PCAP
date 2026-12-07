@@ -39,4 +39,4 @@ Sobre o `throws IOException`, ele funciona como um aviso obrigatorio na assinatu
 | 5. Documentacao e comparacao | B | `README.md` com as 6 secoes, tabela C++ x Java de 6 linhas e explicacao do `throws IOException` |
 
 ---
-*Declaracao de uso de IA: Utilizei assistente de IA para revisar a sintaxe do codigo Java, conferir os criterios da atividade e estruturar a documentacao do README.*
+*Declaracao de uso de IA: Utilizei a ia, para me ajudar a entender o conteudo
