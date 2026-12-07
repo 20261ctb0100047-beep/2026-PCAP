@@ -1,6 +1,3 @@
-rm -f fliperama-java/fliperama.java fliperama-java/README.java fliperama-java/*.class
-
-cat << 'EOF' > fliperama-java/Fliperama.java
 /*
  * Disciplina: 2026-PCAP
  * Projeto   : MeuApp v5.0 - o Fliperama em Java (Aula 34)
@@ -138,7 +135,7 @@ public class Fliperama {
 
     static void excluir(ArrayList<Jogador> jogadores) throws IOException {
         titulo("EXCLUIR JOGADOR");
-        String quem = lerTexto("Apelido para excluir");
+        String quem = lerTexto("Apelido para excluir").trim();
         int pos = buscar(jogadores, quem);
         if (pos == -1) {
             System.out.println("Jogador nao encontrado.");
@@ -154,7 +151,7 @@ public class Fliperama {
         String quem;
         int pos, segredo, palpite, tentativas;
         titulo("ADIVINHE O NUMERO");
-        quem = lerTexto("Quem vai jogar");
+        quem = lerTexto("Quem vai jogar").trim();
         pos = buscar(jogadores, quem);
         if (pos == -1) {
             System.out.println("Cadastre esse apelido antes de jogar.");
@@ -181,7 +178,7 @@ public class Fliperama {
 
     static void jogarPedraPapelTesoura(ArrayList<Jogador> jogadores) throws IOException {
         titulo("PEDRA, PAPEL E TESOURA");
-        String quem = lerTexto("Quem vai jogar");
+        String quem = lerTexto("Quem vai jogar").trim();
         int pos = buscar(jogadores, quem);
         if (pos == -1) {
             System.out.println("Cadastre esse apelido antes de jogar.");
@@ -247,4 +244,3 @@ public class Fliperama {
         titulo("Ate a proxima!");
     }
 }
-EOF
