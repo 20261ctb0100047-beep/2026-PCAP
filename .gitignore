@@ -3,3 +3,4 @@ fliperama-c/fliperama
 *.exe
 *.out
 fliperama-cpp/fliperama
+*.class
