@@ -1,174 +1,202 @@
-/*
- * Disciplina : 2026-PCAP
- * Projeto    : Fliperama em C
- * Autor      : Renan
- * LIAC       : Menu com validacao, cadastro de jogadores em vetores com
- *              contagem, um jogo que conta partidas por jogador e o
- *              cadastro salvo em arquivo na saida e relido na entrada.
- */
+/* * Disciplina : 2026-PCAP 
+ * Projeto : Fliperama em C 
+ * Autor : Renan 
+ * LIAC : Menu com validacao, cadastro de jogadores em vetores com 
+ * contagem, um jogo que conta partidas por jogador e o 
+ * cadastro salvo em arquivo na saida e relido na entrada. 
+ */ 
+#include <stdio.h> 
+#include <string.h> 
+#include <stdlib.h> 
+#include <time.h> 
 
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
-#include <time.h>
+#define DONO "Renan" 
+#define CAPACIDADE 50 
+#define TAM_APELIDO 20 
+#define ARQUIVO "jogadores.csv" 
 
-#define DONO "Renan"
-#define CAPACIDADE 50
-#define TAM_APELIDO 20
-#define ARQUIVO "jogadores.csv"
+void linha() { 
+    printf("==============================================================\n"); 
+} 
 
-void linha() {
-    printf("==============================================================\n");
-}
+void titulo(char texto[]) { 
+    linha(); 
+    printf(" %s\n", texto); 
+    linha(); 
+} 
 
-void titulo(char texto[]) {
-    linha();
-    printf(" %s\n", texto);
-    linha();
-}
+int ler_numero(char mensagem[], int minimo, int maximo) { 
+    int numero, lidos; 
+    printf(" %s: ", mensagem); 
+    lidos = scanf("%d", &numero); 
+    while (lidos != 1 || numero < minimo || numero > maximo) { 
+        if (lidos != 1) { 
+            scanf("%*s"); 
+        } 
+        printf("Opcao invalida! Tente de novo: "); 
+        lidos = scanf("%d", &numero); 
+    } 
+    return numero; 
+} 
 
-int ler_numero(char mensagem[], int minimo, int maximo) {
-    int numero, lidos;
-    printf(" %s: ", mensagem);
-    lidos = scanf("%d", &numero);
-    while (lidos != 1 || numero < minimo || numero > maximo) {
-        if (lidos != 1) {
-            scanf("%*s");
-        }
-        printf("Opcao invalida! Tente de novo: ");
-        lidos = scanf("%d", &numero);
-    }
-    return numero;
-}
+void ler_texto(char mensagem[], char destino[]) { 
+    printf("%s: ", mensagem); 
+    scanf("%19s", destino); /* uma palavra, no maximo 19 letras */ 
+} 
 
-void ler_texto(char mensagem[], char destino[]) {
-    printf("%s: ", mensagem);
-    scanf("%19s", destino); /* uma palavra, no maximo 19 letras */
-}
+int buscar(char apelidos[][TAM_APELIDO], int qtd, char procurado[]) { 
+    int i; 
+    for (i = 0; i < qtd; i++) { 
+        if (strcmp(apelidos[i], procurado) == 0) { 
+            return i; 
+        } 
+    } 
+    return -1; 
+} 
 
-int buscar(char apelidos[][TAM_APELIDO], int qtd, char procurado[]) {
-    int i;
-    for (i = 0; i < qtd; i++) {
-        if (strcmp(apelidos[i], procurado) == 0) {
-            return i;
-        }
-    }
-    return -1;
-}
+void salvar(char apelidos[][TAM_APELIDO], int partidas[], int qtd) { 
+    FILE *arquivo = fopen(ARQUIVO, "w"); 
+    int i; 
+    if (arquivo == NULL) { 
+        printf("Erro ao salvar o arquivo.\n"); 
+        return; 
+    } 
+    for (i = 0; i < qtd; i++) { 
+        fprintf(arquivo, "%s,%d\n", apelidos[i], partidas[i]); 
+    } 
+    fclose(arquivo); 
+} 
 
-int cadastrar(char apelidos[][TAM_APELIDO], int partidas[], int qtd) {
-    char novo[TAM_APELIDO];
-    titulo("NOVO JOGADOR");
-    if (qtd >= CAPACIDADE) {
-        printf("Capacidade maxima de %d jogadores atingida.\n", CAPACIDADE);
-        return qtd;
-    }
-    ler_texto("Apelido (sem espacos)", novo);
-    if (buscar(apelidos, qtd, novo) != -1) {
-        printf("Esse apelido ja esta cadastrado.\n");
-        return qtd;
-    }
-    strcpy(apelidos[qtd], novo);
-    partidas[qtd] = 0;
-    printf("Jogador %s Cadastrado.\n", novo);
-    return qtd + 1;
-}
+int carregar(char apelidos[][TAM_APELIDO], int partidas[]) { 
+    FILE *arquivo = fopen(ARQUIVO, "r"); 
+    int qtd = 0; 
+    if (arquivo == NULL) { 
+        return 0; /* primeira execucao: o arquivo ainda nao existe */ 
+    } 
+    while (qtd < CAPACIDADE && fscanf(arquivo, "%19[^,],%d\n", apelidos[qtd], &partidas[qtd]) == 2) { 
+        qtd = qtd + 1; 
+    } 
+    fclose(arquivo); 
+    return qtd; 
+} 
 
-void listar(char apelidos[][TAM_APELIDO], int partidas[], int qtd) {
-    int i;
-    titulo("JOGADORES CADASTRADOS");
+int cadastrar(char apelidos[][TAM_APELIDO], int partidas[], int qtd) { 
+    char novo[TAM_APELIDO]; 
+    titulo("NOVO JOGADOR"); 
+    if (qtd >= CAPACIDADE) { 
+        printf("Capacidade maxima de %d jogadores atingida.\n", CAPACIDADE); 
+        return qtd; 
+    } 
+    ler_texto("Apelido (sem espacos)", novo); 
+    if (buscar(apelidos, qtd, novo) != -1) { 
+        printf("Esse apelido ja esta cadastrado.\n"); 
+        return qtd; 
+    } 
+    strcpy(apelidos[qtd], novo); 
+    partidas[qtd] = 0; 
+    qtd = qtd + 1;
+    salvar(apelidos, partidas, qtd);
+    printf("Jogador %s Cadastrado.\n", novo); 
+    return qtd; 
+} 
+
+int excluir(char apelidos[][TAM_APELIDO], int partidas[], int qtd) {
+    char alvo[TAM_APELIDO];
+    int pos, i;
+    titulo("EXCLUIR JOGADOR");
     if (qtd == 0) {
-        printf("Nenhum jogador cadastrado ainda.\n");
+        printf("Nenhum jogador cadastrado para excluir.\n");
+        return qtd;
     }
-    for (i = 0; i < qtd; i++) {
-        printf("%s | %d partidas\n", apelidos[i], partidas[i]);
-    }
-}
-
-void jogar_adivinhe(char apelidos[][TAM_APELIDO], int partidas[], int qtd) {
-    char quem[TAM_APELIDO];
-    int pos, segredo, palpite, tentativas;
-    titulo("ADIVINHE O NUMERO");
-    ler_texto("Quem vai jogar", quem);
-    pos = buscar(apelidos, qtd, quem);
+    ler_texto("Apelido para excluir", alvo);
+    pos = buscar(apelidos, qtd, alvo);
     if (pos == -1) {
-        printf("Cadastre esse apelido antes de jogar.\n");
-        return;
+        printf("Jogador nao encontrado.\n");
+        return qtd;
     }
-    partidas[pos] = partidas[pos] + 1;
-    segredo = rand() % 100 + 1;
-    printf("Pensei num numero de 1 a 100.\n");
-    palpite = ler_numero("Seu palpite", 1, 100);
-    tentativas = 1;
-    while (palpite != segredo) {
-        if (palpite < segredo) {
-            printf("Maior!\n");
-        } else {
-            printf("Menor!\n");
-        }
-        palpite = ler_numero("Seu palpite", 1, 100);
-        tentativas = tentativas + 1;
+    for (i = pos; i < qtd - 1; i++) {
+        strcpy(apelidos[i], apelidos[i + 1]);
+        partidas[i] = partidas[i + 1];
     }
-    printf("Acertou em %d tentativas, %s!\n", tentativas, quem);
-}
-
-void salvar(char apelidos[][TAM_APELIDO], int partidas[], int qtd) {
-    FILE *arquivo = fopen(ARQUIVO, "w");
-    int i;
-    if (arquivo == NULL) {
-        printf("Erro ao salvar o arquivo.\n");
-        return;
-    }
-    for (i = 0; i < qtd; i++) {
-        fprintf(arquivo, "%s,%d\n", apelidos[i], partidas[i]);
-    }
-    fclose(arquivo);
-}
-
-int carregar(char apelidos[][TAM_APELIDO], int partidas[]) {
-    FILE *arquivo = fopen(ARQUIVO, "r");
-    int qtd = 0;
-    if (arquivo == NULL) {
-        return 0; /* primeira execucao: o arquivo ainda nao existe */
-    }
-    while (qtd < CAPACIDADE && fscanf(arquivo, "%19[^,],%d\n", apelidos[qtd], &partidas[qtd]) == 2) {
-        qtd = qtd + 1;
-    }
-    fclose(arquivo);
+    qtd = qtd - 1;
+    salvar(apelidos, partidas, qtd);
+    printf("Jogador %s excluido.\n", alvo);
     return qtd;
 }
 
-void mostrar_menu() {
-    linha();
-    printf(" FLIPERAMA DO %s\n", DONO);
-    linha();
-    printf("[1] Adivinhe o numero\n");
-    printf("[2] Cadastrar Jogadores\n");
-    printf("[3] Listar Jogadores\n");
-    printf("[0] Sair\n");
-    linha();
-}
+void listar(char apelidos[][TAM_APELIDO], int partidas[], int qtd) { 
+    int i; 
+    titulo("JOGADORES CADASTRADOS"); 
+    if (qtd == 0) { 
+        printf("Nenhum jogador cadastrado ainda.\n"); 
+    } 
+    for (i = 0; i < qtd; i++) { 
+        printf("%s | %d partidas\n", apelidos[i], partidas[i]); 
+    } 
+} 
 
-int main() {
-    char apelidos[CAPACIDADE][TAM_APELIDO];
-    int partidas[CAPACIDADE];
-    int qtd, opcao;
-    srand(time(NULL));
-    qtd = carregar(apelidos, partidas);
-    mostrar_menu();
-    opcao = ler_numero("Sua escolha", 0, 3);
-    while (opcao != 0) {
-        if (opcao == 1) {
-            jogar_adivinhe(apelidos, partidas, qtd);
-        } else if (opcao == 2) {
-            qtd = cadastrar(apelidos, partidas, qtd);
-        } else {
-            listar(apelidos, partidas, qtd);
-        }
-        mostrar_menu();
-        opcao = ler_numero("Sua escolha", 0, 3);
-    }
+void jogar_adivinhe(char apelidos[][TAM_APELIDO], int partidas[], int qtd) { 
+    char quem[TAM_APELIDO]; 
+    int pos, segredo, palpite, tentativas; 
+    titulo("ADIVINHE O NUMERO"); 
+    ler_texto("Quem vai jogar", quem); 
+    pos = buscar(apelidos, qtd, quem); 
+    if (pos == -1) { 
+        printf("Cadastre esse apelido antes de jogar.\n"); 
+        return; 
+    } 
+    partidas[pos] = partidas[pos] + 1; 
+    segredo = rand() % 100 + 1; 
+    printf("Pensei num numero de 1 a 100.\n"); 
+    palpite = ler_numero("Seu palpite", 1, 100); 
+    tentativas = 1; 
+    while (palpite != segredo) { 
+        if (palpite < segredo) { 
+            printf("Maior!\n"); 
+        } else { 
+            printf("Menor!\n"); 
+        } 
+        palpite = ler_numero("Seu palpite", 1, 100); 
+        tentativas = tentativas + 1; 
+    } 
     salvar(apelidos, partidas, qtd);
-    titulo("Ate a proxima!");
-    return 0;
+    printf("Acertou em %d tentativas, %s!\n", tentativas, quem); 
+} 
+
+void mostrar_menu() { 
+    linha(); 
+    printf(" FLIPERAMA DO %s\n", DONO); 
+    linha(); 
+    printf("[1] Adivinhe o numero\n"); 
+    printf("[2] Cadastrar Jogadores\n"); 
+    printf("[3] Listar Jogadores\n"); 
+    printf("[4] Excluir Jogador\n"); 
+    printf("[0] Sair\n"); 
+    linha(); 
+} 
+
+int main() { 
+    char apelidos[CAPACIDADE][TAM_APELIDO]; 
+    int partidas[CAPACIDADE]; 
+    int qtd, opcao; 
+    srand(time(NULL)); 
+    qtd = carregar(apelidos, partidas); 
+    mostrar_menu(); 
+    opcao = ler_numero("Sua escolha", 0, 4); 
+    while (opcao != 0) { 
+        if (opcao == 1) { 
+            jogar_adivinhe(apelidos, partidas, qtd); 
+        } else if (opcao == 2) { 
+            qtd = cadastrar(apelidos, partidas, qtd); 
+        } else if (opcao == 3) { 
+            listar(apelidos, partidas, qtd); 
+        } else {
+            qtd = excluir(apelidos, partidas, qtd);
+        }
+        mostrar_menu(); 
+        opcao = ler_numero("Sua escolha", 0, 4); 
+    } 
+    salvar(apelidos, partidas, qtd); 
+    titulo("Ate a proxima!"); 
+    return 0; 
 }
