@@ -20,13 +20,12 @@ java Fliperama
 | guardar um jogador | `apelidos.push_back(novo)` (l. 95) | `jogadores.add(novo)` (l. 118) |
 | comparar apelidos | `==` (l. 56) | `.equals()` (l. 67) |
 | gravar no arquivo | `ofstream` (l. 64) | `PrintWriter` (l. 74) |
-| arquivo que nao existe | `!arquivo.is_open()` (l. 48) | `!arquivo.exists()` (l. 86) |
+| arquivo que nao existe | `!arquivo.is_open()` (l. 76) | `!arquivo.exists()` (l. 86) |
 | lista passada ao metodo | `vector<string>& apelidos` (l. 52) | `ArrayList<Jogador> jogadores` (l. 64) |
-| remover um jogador | `apelidos.erase(...)` (l. 110) | `jogadores.remove(pos)` (l. 144) |
+| remover um jogador | nao implementado no C++ | `jogadores.remove(pos)` (l. 144) |
 
 ## O que o Java decidiu por mim
-Em Java, toda funcao e variavel precisa estar dentro de uma classe, e a lista `ArrayList` e passada como referencia automaticamente sem precisar usar `&` como no C++.
-Sobre o `throws IOException`, ele funciona como um aviso obrigatorio na assinatura do metodo dizendo ao compilador que aquela operacao mexe com arquivos e pode falhar na leitura ou gravacao. Como `cadastrar`, `excluir` e os jogos chamam `salvar`, todos eles tambem precisam declarar esse aviso para o `javac` aceitar o codigo.
+Em Java, toda funcao e variavel precisa estar dentro de uma classe, e a lista `ArrayList` e passada como referencia automaticamente sem precisar usar `&` como no C++. Sobre o `throws IOException`, ele funciona como um aviso obrigatorio na assinatura do metodo dizendo ao compilador que aquela operacao mexe com arquivos e pode falhar na leitura ou gravacao. Como `cadastrar`, `excluir` e os jogos chamam `salvar`, todos eles tambem precisam declarar esse aviso para o `javac` aceitar o codigo.
 
 ## Autoavaliacao
 
@@ -39,4 +38,4 @@ Sobre o `throws IOException`, ele funciona como um aviso obrigatorio na assinatu
 | 5. Documentacao e comparacao | B | `README.md` com as 6 secoes, tabela C++ x Java de 6 linhas e explicacao do `throws IOException` |
 
 ---
-*Declaracao de uso de IA: Utilizei a ia, para me ajudar a entender o conteudo
+*Declaracao de uso de IA: Utilizei a ia, para me ajudar a entender oque eu estava fazendo e a ajustar erros
